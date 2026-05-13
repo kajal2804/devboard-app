@@ -1,0 +1,116 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+
+.app { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
+
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 32px 0 24px; border-bottom: 1px solid #2d3748; margin-bottom: 24px;
+}
+.header h1 { font-size: 1.8rem; color: #63b3ed; }
+.header p  { font-size: 0.88rem; color: #718096; margin-top: 4px; }
+
+.error-banner {
+  background: #742a2a; color: #fed7d7; padding: 10px 16px;
+  border-radius: 8px; margin-bottom: 16px; cursor: pointer; font-size: 0.88rem;
+}
+
+.btn-primary {
+  background: #3182ce; color: #fff; border: none;
+  border-radius: 8px; padding: 10px 20px; font-size: 0.95rem;
+  cursor: pointer; transition: background 0.2s; white-space: nowrap;
+}
+.btn-primary:hover { background: #2b6cb0; }
+.btn-primary:disabled { background: #4a5568; cursor: not-allowed; }
+
+.task-form {
+  background: #1a202c; border: 1px solid #2d3748;
+  border-radius: 12px; padding: 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  margin-bottom: 24px;
+}
+.task-form h3 { color: #90cdf4; font-size: 1rem; }
+
+.input {
+  background: #2d3748; border: 1px solid #4a5568;
+  color: #e2e8f0; border-radius: 8px; padding: 10px 14px;
+  font-size: 0.92rem; outline: none; width: 100%;
+}
+.input:focus { border-color: #63b3ed; }
+
+.textarea {
+  background: #2d3748; border: 1px solid #4a5568;
+  color: #e2e8f0; border-radius: 8px; padding: 10px 14px;
+  font-size: 0.92rem; outline: none; width: 100%;
+  font-family: inherit; resize: vertical;
+}
+.textarea:focus { border-color: #63b3ed; }
+
+.form-row { display: flex; gap: 20px; flex-wrap: wrap; }
+.form-group { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 200px; }
+.form-group label { font-size: 0.82rem; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-btn {
+  background: #2d3748; border: 1.5px solid #4a5568;
+  color: #a0aec0; border-radius: 16px; padding: 4px 12px;
+  font-size: 0.8rem; cursor: pointer; transition: all 0.15s;
+}
+.tag-btn:hover { border-color: #63b3ed; color: #e2e8f0; }
+.tag-btn.selected { background: #2b6cb0; color: #fff; border-color: #3182ce; }
+
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-bottom: 24px; padding: 12px 16px;
+  background: #1a202c; border-radius: 10px; border: 1px solid #2d3748;
+}
+.filter-bar span { font-size: 0.82rem; color: #718096; margin-right: 4px; }
+
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 700px) { .board { grid-template-columns: 1fr; } }
+
+.column {
+  background: #1a202c; border-radius: 12px;
+  border: 1px solid #2d3748; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px; min-height: 300px;
+}
+.col-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 600; font-size: 0.95rem; padding-bottom: 10px;
+  border-bottom: 1px solid #2d3748;
+}
+.col-count {
+  background: #2d3748; color: #a0aec0;
+  border-radius: 12px; padding: 2px 9px; font-size: 0.8rem;
+}
+.col-empty { color: #4a5568; font-size: 0.85rem; text-align: center; padding: 20px 0; }
+
+.task-card {
+  background: #0f1117; border: 1px solid #2d3748;
+  border-radius: 10px; padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: border-color 0.2s;
+}
+.task-card:hover { border-color: #4a5568; }
+
+.task-top { display: flex; align-items: flex-start; gap: 8px; }
+.priority-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.task-title { flex: 1; font-size: 0.92rem; font-weight: 600; color: #e2e8f0; line-height: 1.4; }
+.btn-delete { background: none; border: none; cursor: pointer; font-size: 1rem; opacity: 0.3; transition: opacity 0.2s; }
+.btn-delete:hover { opacity: 1; }
+
+.task-desc { font-size: 0.82rem; color: #718096; line-height: 1.5; }
+.due-date { font-size: 0.78rem; color: #68d391; }
+
+.tech-badge {
+  background: #2d3748; color: #90cdf4;
+  border-radius: 10px; padding: 2px 8px; font-size: 0.75rem;
+}
+
+.status-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.btn-status {
+  background: #2d3748; border: none; color: #a0aec0;
+  border-radius: 6px; padding: 4px 10px; font-size: 0.75rem;
+  cursor: pointer; transition: background 0.15s; text-transform: capitalize;
+}
+.btn-status:hover { background: #3182ce; color: #fff; }
