@@ -168,7 +168,7 @@ DevBoard is designed as a personal local tool — like a dev notebook. Adding au
 | Service | Platform |
 |---------|----------|
 | Backend | [Render.com](https://render.com) (free tier) |
-| Frontend | Github pages |
+| Frontend | Vercel |
 | Database | MongoDB Atlas (free M0 tier) |
 
 ---
